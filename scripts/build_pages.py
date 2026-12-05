@@ -31,7 +31,7 @@ def build():
         )
         expected = {
             "index.html", "404.html", "_headers", "styles.css", "milestone-b.css", "agency.css",
-            "main.js", "contact.js", "contact-config.json",
+            "main.js", "contact.js", "latam-ai.css", "latam-ai.js", "contact-config.json",
             "privacy.html", "terms.html", "solutions", "assets",
             "robots.txt", "sitemap.xml"
         }
