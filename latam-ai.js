@@ -116,6 +116,8 @@
         endpoint = config.formEndpoint;
         fields.disabled = false;
         setStatus("Tu solicitud se enviará a través de Formspree.");
+      } else {
+        setStatus("El formulario no está disponible en este momento. Escríbenos por email o WhatsApp.", "error");
       }
     } catch {
       setStatus("El formulario no está disponible en este momento. Escríbenos por email.", "error");

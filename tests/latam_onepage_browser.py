@@ -18,8 +18,7 @@ TITLE = "Agentes de IA y Automatización para Empresas | NCNS Digital"
 DESCRIPTION = "NCNS Digital implementa agentes de IA para WhatsApp, voz, ventas y procesos operativos en empresas de Latinoamérica."
 WHATSAPP_MESSAGE = "Hola, quiero conocer cómo NCNS Digital podría automatizar un proceso de mi empresa."
 CONFIG = json.loads((DIST / "contact-config.json").read_text())
-FORM_URL = "https://formspree.io/f/ncns-test-only"
-FIELDS = ["name", "company", "country", "website", "process", "contact"]
+FIELDS = ["name", "company", "country", "website", "message", "contact"]
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -143,18 +142,16 @@ def check_form(browser, base):
     }))
     page.goto(base, wait_until="networkidle")
     expect(page.get_by_role("button", name="Solicitar diagnóstico")).to_be_disabled()
-    expect(page.get_by_role("status")).to_contain_text("pendiente de una prueba de recepción")
+    expect(page.get_by_role("status")).to_contain_text("El formulario no está disponible")
     page.locator("form").evaluate("(form) => form.requestSubmit()")
     assert not endpoint_requests
     page.close()
 
     page = browser.new_page()
-    page.route("**/contact-config.json", lambda route: route.fulfill(json={
-        **CONFIG, "formEnabled": True, "formDeliveryVerified": True, "formEndpoint": FORM_URL,
-        "founderLinkedInApproved": True, "founderLinkedInUrl": "https://www.linkedin.com/in/ncns-test-only/",
-    }))
     accepted = []
     def mock_provider(route):
+        assert route.request.url == CONFIG["formEndpoint"]
+        assert route.request.method == "POST"
         accepted.append(route.request.post_data)
         responses = [(429, {"error": "rate limit"}), (200, {"ok": False}), (200, {"ok": True})]
         code, body = responses[len(accepted) - 1]
@@ -162,7 +159,6 @@ def check_form(browser, base):
 
     page.route("https://formspree.io/**", mock_provider)
     page.goto(base, wait_until="networkidle")
-    expect(page.locator("#founderLinkedIn")).to_have_attribute("href", "https://www.linkedin.com/in/ncns-test-only/")
     button = page.get_by_role("button", name="Solicitar diagnóstico")
     expect(button).to_be_enabled()
 
