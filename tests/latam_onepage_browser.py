@@ -44,7 +44,7 @@ with ReusableServer(("127.0.0.1", 0), handler) as server:
                 assert menu.is_visible()
                 menu.click()
                 assert page.locator("#primaryNavigation").evaluate("(el) => el.classList.contains('open')")
-                page.locator("#menu a[href='#soluciones']").click()
+                page.locator("#primaryNavigation a[href='#services']").click()
                 assert page.locator("#primaryNavigation").evaluate("(el) => !el.classList.contains('open')")
             else:
                 assert page.locator("#primaryNavigation a").count() == 4
