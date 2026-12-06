@@ -1,31 +1,170 @@
-/* NCNS LATAM — small layout adaptations; original styles.css, milestone-b.css,
-   agency.css, animations, scene assets and original emblem remain authoritative. */
-.hero-copy h1{font-size:clamp(30px,3.65vw,58px);letter-spacing:-.055em;line-height:1.17;max-width:950px}
-.hero-copy h1>span{display:block}
-.hero-copy p{max-width:650px}
-.hero-actions{flex-wrap:wrap}
-.hero-actions .button[hidden],.footer-links a[hidden],.contact-channels a[hidden]{display:none!important}
-.hero .eyebrow{letter-spacing:.13em}
-.latam-problems{grid-template-columns:repeat(4,minmax(0,1fr))}
-.latam-problems article{min-height:210px}
-.latam-problems article h3{font-size:clamp(15px,1.45vw,19px);line-height:1.55;overflow-wrap:anywhere}
-.latam-control{grid-template-columns:repeat(3,minmax(0,1fr))}
-.latam-control article{min-height:166px}
-.latam-control h3{font-size:17px;line-height:1.5}
-.latam-service{cursor:default}
-.latam-service .service-content{display:flex;flex-direction:column}
-.latam-service h3{font-size:clamp(19px,2vw,27px);line-height:1.35}
-.latam-service .service-link{margin-top:auto;text-decoration:none}
-.latam-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin:30px auto 0;padding:20px;background:rgba(6,22,37,.6);border:1px solid rgba(146,193,220,.2);border-radius:12px;color:#dceaf3}
-.latam-flow span{padding:11px 15px;border:1px solid rgba(155,214,242,.24);border-radius:8px;font-size:13px}
-.latam-flow b{color:#a6d8f0;font-weight:400}
-.latam-pilot{text-align:center;padding:24px 0 0;color:#bbcad8;font-size:14px}
-.latam-pilot strong{color:#e5f5ff}
-.contact-channels{flex-wrap:wrap}
-.contact-channels .channel-icon-link{width:auto;min-width:48px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none}
-#contactForm input:not([type=checkbox]),#contactForm textarea{min-width:0}
-#contactForm #formStatus[data-state=error]{color:#ffb7ad}
-#contactForm #formStatus[data-state=success]{color:#a8e6c8}
-@media(max-width:1100px){.latam-problems{grid-template-columns:repeat(2,minmax(0,1fr))}.latam-control{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-copy h1{font-size:clamp(29px,4vw,48px)}}
-@media(max-width:800px){.latam-problems,.latam-control{grid-template-columns:1fr 1fr}.hero-copy h1{font-size:clamp(27px,6.4vw,43px)}.latam-flow{gap:8px}.latam-flow span{padding:9px;font-size:11px}}
-@media(max-width:540px){.latam-problems,.latam-control{grid-template-columns:1fr}.latam-problems article,.latam-control article{min-height:auto}.hero-copy h1{font-size:clamp(27px,7vw,36px);overflow-wrap:break-word}.hero-actions .button{width:100%}.latam-flow{justify-content:flex-start}.contact-layout{min-width:0}}
+/* Spanish layout on top of the original NCNS palette, fonts and scenery. */
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 2px solid #c5e5ff;
+  outline-offset: 4px;
+}
+
+[id] { scroll-margin-top: 20px; }
+
+.site-nav .nav-links { justify-content: flex-end; }
+.site-nav .nav-links a { font-size: 14px; padding-block: 9px; }
+.site-nav a:focus-visible { border-radius: 3px; }
+
+.hero { height: auto; min-height: 640px; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  align-items: center;
+  min-height: inherit;
+  padding-block: 100px 64px;
+}
+.hero-copy { padding: 0; max-width: none; }
+.hero-copy h1 {
+  max-width: 13em;
+  margin-block: 16px 20px;
+  font-size: clamp(31px, 3.22vw, 55px);
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  animation: titleEnter .65s both;
+}
+.hero-copy > p { max-width: 52ch; font-size: clamp(15px, 1.5vw, 17px); }
+.hero-copy .hero-region { margin-top: 14px; color: #bcd9f0; font-size: 13px; }
+.hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-actions .button, .contact-actions .button, .submit-request {
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 19px;
+  font-size: 13px;
+  letter-spacing: .025em;
+}
+.hero .hero-orbit {
+  position: relative;
+  inset: auto;
+  width: min(110%, 555px);
+  height: auto;
+  aspect-ratio: 1;
+  justify-self: center;
+  pointer-events: none;
+}
+.hero-inner::before { display: none; }
+.hero .scene-shade {
+  background: linear-gradient(90deg, #020509f5, #020509a8 43%, transparent 82%),
+              linear-gradient(0deg, #020509, transparent 36%, #02050980);
+}
+.hero .orbit-ring::after { animation-duration: 4.8s; animation-iteration-count: 1; }
+.hero .orbit-glow, .hero .hero-mist, .hero .water-glint, .hero .hero-reflection i {
+  animation-duration: 4.8s;
+  animation-delay: 0s;
+  animation-iteration-count: 1;
+}
+
+.latam-section { padding-block: clamp(38px, 5.1vw, 76px); border-top: 1px solid var(--line); }
+.latam-heading { margin-bottom: 24px; }
+.latam-heading h2 {
+  margin: 0 0 10px;
+  max-width: 24ch;
+  font-size: clamp(27px, 3.15vw, 45px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.latam-heading p { margin: 0; max-width: 66ch; color: var(--silver); font-size: 16px; }
+
+.latam-list, .latam-steps, .latam-flow { margin: 0; }
+.latam-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  padding-left: 1.3em;
+  color: #d5e1ed;
+  font-size: 15px;
+}
+.latam-list li { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+.latam-list li::marker { color: var(--blue); }
+
+.latam-service { min-height: 248px; height: auto; }
+.latam-service::after { pointer-events: none; }
+.latam-service .service-image { opacity: .65; }
+.latam-service:nth-child(2) .service-image { background-position: 62% 48%; }
+.latam-service:nth-child(3) .service-image { background-position: 83% 65%; }
+.latam-service .service-content { position: relative; inset: auto; padding: 98px 24px 24px; }
+.latam-service h3 { margin: 0 0 8px; font-size: clamp(19px, 2vw, 27px); line-height: 1.25; }
+.latam-service p { margin: 0; color: #d5e1ed; font-size: 15px; line-height: 1.55; }
+
+.latam-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.latam-steps li { padding: 18px; border: 1px solid var(--line); background: #070d16; counter-increment: step; }
+.latam-steps li::before { content: "0" counter(step); color: var(--blue); font: 12px Michroma, sans-serif; }
+.latam-steps h3 { margin: 8px 0 4px; font-size: 18px; }
+.latam-steps p { margin: 0; color: var(--silver); }
+.latam-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 16px 0 0;
+  list-style: none;
+  color: var(--white);
+}
+.latam-flow li { display: inline-flex; gap: 14px; align-items: center; }
+.latam-flow li:not(:last-child)::after { content: "→" / ""; color: var(--blue); }
+.latam-pilot { margin: 16px 0 0; color: var(--silver); }
+.latam-pilot strong { color: var(--white); }
+
+.contact-layout > .latam-heading { margin: 0; }
+.contact-actions { align-items: center; margin-top: 20px; }
+.contact-email, #contactForm a { text-decoration: underline; text-underline-offset: .22em; }
+#contactForm fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#contactForm input, #contactForm textarea { min-width: 0; font-size: 16px; }
+#contactForm input:disabled, #contactForm textarea:disabled { border-color: #748fa05e; opacity: .8; }
+#contactForm button:disabled { opacity: .62; cursor: not-allowed; transform: none; }
+#contactForm #formStatus { color: #c6ddf3; }
+#contactForm #formStatus[data-state="error"] { color: #ffb7ad; }
+#contactForm #formStatus[data-state="success"] { color: #a8e6c8; }
+
+.latam-footer .footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.latam-footer a { display: inline-block; padding-block: 8px; }
+
+@media (max-width: 1050px) {
+  .latam-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+  .hero { min-height: 0; }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-block: 103px 24px;
+  }
+  .hero-copy h1 { font-size: clamp(30px, 6.2vw, 47px); }
+  .hero .hero-orbit { width: min(90%, 380px); }
+  .hero .hero-scene { top: 26%; }
+  .hero .scene-shade { background: linear-gradient(#020509 15%, #020509cc 38%, #02050912 68%, #020509 100%); }
+  html:not(.js) .site-nav { position: relative; }
+  html:not(.js) .site-nav .nav-links { display: flex; position: static; flex-wrap: wrap; padding: 0; gap: 4px 12px; }
+  html:not(.js) .hero-inner { padding-top: 24px; }
+  .latam-service { min-height: 0; }
+}
+
+@media (max-width: 520px) {
+  .hero-inner { padding-top: 92px; }
+  .hero-copy h1 { text-wrap: wrap; }
+  .hero-actions .button { padding-inline: 12px; gap: 8px; }
+  .latam-list, .latam-steps { grid-template-columns: 1fr; }
+}
+
+.process.latam-section > .container { display: block; }
+#contactForm label { display: block; margin-bottom: 7px; font-size: 13px; }
+#contactForm textarea { display: block; width: 100%; margin-bottom: 14px; resize: vertical; }
+#contactForm .brief-contact-fields { row-gap: 0; }
+#contactForm .fine-print { font-size: 13px; }

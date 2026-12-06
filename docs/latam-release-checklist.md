@@ -1,49 +1,34 @@
-# NCNS Digital — LATAM AI one-page redesign
+# NCNS Digital · publicación de la página en español
 
-## Resumen de cambios
-Se reconstruye solo la página principal del sitio estático existente. Se conservan el logotipo original, los archivos de fuentes Manrope/Michroma, imágenes del hero, la configuración de contacto y el dominio canónico.
+## Cambios
 
-### Secciones añadidas (6)
-1. Hero: agentes de IA / diagnóstico / WhatsApp (cuando esté aprobado).
-2. Problemas: trabajo manual repetitivo.
-3. Soluciones: atención y ventas, agentes de voz, automatización.
-4. Proceso: diagnóstico, piloto, integración, operación; pilotos desde USD 500.
-5. Control humano y límites.
-6. Contacto con 6 campos.
+La página reúne seis bloques: inicio, problemas, soluciones, proceso, control humano y contacto. Sustituye el catálogo general, Experience Lab y el constructor de briefs. Conserva los archivos originales del logotipo, tipografías y paisaje. El lema inglés «AI & Digital Agency» está incrustado en el archivo original del logotipo. Si se decide retirarlo también de la marca gráfica, se necesita un nuevo original aprobado.
 
-### Retirado de la página principal
-El catálogo general de servicios, webs, branding, SEO, social media, lead generation, Experience Lab, promesas de resultados no comprobadas y llamados a comprar una web.
+El sitio se dirige a empresas de Latinoamérica y presenta pilotos desde USD 500. La antigua URL `/solutions/` tiene un redirect permanente a las soluciones de la página principal y se retira del sitemap. Las rutas de privacidad y términos conservan sus URL.
 
-## Archivos modificados
-- `index.html`: nueva estructura, textos ES, SEO y footer.
-- `latam-ai.css`: diseño adaptativo manteniendo el concepto visual existente.
-- `latam-ai.js`: menú accesible, enlaces aprobados y formulario.
-- `scripts/prepare_site.py`, `scripts/build_pages.py`: nueva lista de archivos de distribución.
-- `privacy.html`: aclaración de los campos y experiencia de contacto.
-- `.github/workflows/agency-site-qa.yml`, `tests/latam_onepage_browser.py`: validaciones y capturas.
+## Verificación local
 
-## Pruebas
-- JS: validación de sintaxis.
-- HTML: 6 secciones, un H1 y todos los enlaces internos con objetivo válido.
-- Chromium: pantallas a 1440, 768, 390 y 360 px; menús, overflow, consola.
-- Formspree: una respuesta *simulada* aceptada, nunca se afirma entrega real al correo.
-- La comprobación de producción se ejecuta con `python scripts/build_pages.py`. El resultado `dist/` se puede publicar en Cloudflare Pages una vez aprobado.
+Desde la raíz del repositorio, con Python 3.12, Node.js y Playwright con Chromium:
 
-Las capturas se guardan como artifact **ncns-latam-onepage-screenshots** en la ejecución de GitHub Actions de este PR.
+```sh
+node --check latam-ai.js
+python3 scripts/build_pages.py
+python3 tests/latam_onepage_browser.py
+```
 
-## Antes de publicar (bloqueantes)
-1. Confirmar que el número que ya figura en `contact-config.json` pertenece al WhatsApp Business vigente de NCNS.
-2. Aportar enlace público del LinkedIn del fundador; hasta entonces no se muestra.
-3. Verificar un envío REAL de formulario y recepción en la bandeja (incluida carpeta de spam): el test automatizado solo simula la aceptación del proveedor.
-4. Revisar los textos ES, privacidad y diseño con la persona propietaria.
-5. Confirmar con revisión manual los screenshots y el comportamiento en móvil real.
+Usa un checkout limpio para la compilación o mueve fuera del repositorio cualquier `dist/` previo. El script protege los artefactos existentes y exige un directorio de salida nuevo. La revisión usa el contenido compilado en `dist/`. Las capturas y el informe se guardan en el directorio indicado por `NCNS_QA_OUTPUT`, o en `docs/qa/latam-onepage/` por defecto.
 
-## Publicación (no ejecutada)
-- Mantener `main` como versión de respaldo.
-- Revisar este PR y todos sus controles CI. Si todo es correcto, hacer merge por decisión del propietario.
-- Cloudflare Pages existente: build command `python3 scripts/build_pages.py`, output `dist`, root del repo.
-- Desplegar primero en preview; comprobar hero, navegación, formulario y enlaces.
-- Solo después activar la versión de producción del dominio `ncns.digital` con HTTPS. Confirmar que el dominio sigue apuntando al deployment existente.
-- Si falla la revisión, revertir el commit de merge o redeploy de la última versión sana.
+## Canales y entrega
 
-No se han inventado casos de éxito, métricas, sedes, certificaciones ni clientes.
+- WhatsApp usa el número confirmado por el propietario en `contact-config.json` y abre el mensaje indicado en la página. El canal actual es una cuenta de WhatsApp personal. Para cambiarlo, actualiza `whatsappUrl` en formato `https://wa.me/<número internacional sin +>`.
+- El footer muestra el perfil público del fundador configurado en `founderLinkedInUrl` cuando `founderLinkedInApproved` está en `true`.
+- El endpoint Formspree existente sigue en `formEndpoint`. La nueva configuración mantiene `formEnabled` y `formDeliveryVerified` en `false` hasta comprobar la recepción del nuevo formulario. El sitio muestra el estado y ofrece email y WhatsApp.
+- Para probar la entrega, el propietario puede usar una copia privada o una vista previa de acceso restringido. En esa copia, activa ambos indicadores temporalmente para permitir el envío, autoriza el dominio de prueba en Formspree si corresponde y envía una solicitud sintética con un identificador único. Confirma que el mensaje aparece en el panel de Formspree y en el buzón de Gmail previsto. Comprueba los seis campos (incluido el sitio web en la prueba) y que se puede responder al contacto indicado. Solo después conserva ambos indicadores en `true` para la versión pública. Si el endpoint actual ya no está bajo control de NCNS, se necesita un endpoint público de Formspree que reenvíe al buzón autorizado. Ninguna clave privada se incluye en la página.
+
+## Publicación en Cloudflare Pages
+
+1. Conserva la versión de producción anterior como punto de rollback y verifica el identificador de ese deployment. Guarda también la copia Git previa al cambio.
+2. Revisa un PR en el proyecto existente `ncns-digital-site`. Usa el directorio raíz del repositorio, `python3 scripts/build_pages.py` y la salida `dist`. La vista previa de la rama permite comprobar el artefacto de Cloudflare, incluida la redirección de `/solutions/`.
+3. Tras revisar los enlaces y la disponibilidad del formulario, fusiona en la rama de producción `main`. Si se publica con el formulario deshabilitado, la página orientará al visitante a los canales directos.
+4. Verifica en el dominio existente `https://ncns.digital` la portada, `/solutions/`, `/privacy.html`, el sitemap y el certificado. Conserva la configuración actual del dominio y el HTTPS.
+5. Si algo falla, restaura desde Cloudflare Pages el último deployment de producción sano y revierte el cambio en Git antes de desplegar de nuevo.

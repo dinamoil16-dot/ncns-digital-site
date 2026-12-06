@@ -11,19 +11,19 @@ if not valid_host or not origin or u.scheme!='https' or not u.hostname or u.user
 out=a.output.resolve()
 if out==ROOT or ROOT.is_relative_to(out) or out.is_relative_to(ROOT) or out.exists():p.error('Use a new output directory, outside the source repository, not an existing directory.')
 out.mkdir(parents=True)
-for name in ['index.html','404.html','_headers','styles.css','milestone-b.css','agency.css','main.js','contact.js','latam-ai.css','latam-ai.js','contact-config.json','privacy.html','terms.html','solutions','assets']:
+for name in ['index.html','404.html','_headers','_redirects','styles.css','milestone-b.css','agency.css','latam-ai.css','latam-ai.js','contact-config.json','privacy.html','terms.html','assets']:
  src=ROOT/name;dst=out/name
  if src.is_dir():shutil.copytree(src,dst)
  else:shutil.copy2(src,dst)
-for path,url in [('index.html',origin+'/'),('solutions/index.html',origin+'/solutions/'),('privacy.html',origin+'/privacy.html'),('terms.html',origin+'/terms.html')]:
+for path,url in [('index.html',origin+'/'),('privacy.html',origin+'/privacy.html'),('terms.html',origin+'/terms.html')]:
  f=out/path;s=f.read_text();s=re.sub(r'<link rel="canonical"[^>]*>\s*','',s)
  s=s.replace('</head>',f'<link rel="canonical" href="{url}" />\n<meta property="og:url" content="{url}" />\n</head>')
- s=s.replace('content="./assets/social/ncns-digital.png"',f'content="{origin}/assets/social/ncns-digital.png"').replace('content="../assets/social/ncns-digital.png"',f'content="{origin}/assets/social/ncns-digital.png"')
+ s=s.replace('content="./assets/ncns-original-logo.webp"',f'content="{origin}/assets/ncns-original-logo.webp"')
  if path=='index.html':
   match=re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)
   schema=json.loads(match.group(1));schema.update(url=origin+'/',logo=origin+'/assets/ncns-original-logo.webp')
   s=s[:match.start(1)]+json.dumps(schema,separators=(',',':'))+s[match.end(1):]
  f.write_text(s)
 (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
-(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+origin+'/</loc></url><url><loc>'+origin+'/solutions/</loc></url></urlset>\n')
-print(json.dumps({'artifact':str(out),'canonicalOrigin':origin,'status':'prepared locally; NOT deployed','contactDeliveryVerified':json.loads((ROOT/'contact-config.json').read_text()).get('deliveryVerified',False)},indent=2))
+(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+origin+'/</loc></url></urlset>\n')
+print(json.dumps({'artifact':str(out),'canonicalOrigin':origin,'status':'prepared locally; NOT deployed','contactDeliveryVerified':json.loads((ROOT/'contact-config.json').read_text()).get('formDeliveryVerified',False)},indent=2))

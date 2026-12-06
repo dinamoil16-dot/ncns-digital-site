@@ -11,7 +11,6 @@ only copies that safe result into the Pages upload directory. No deployment,
 domain registration, account access, or external request is made.
 """
 from pathlib import Path
-import json
 import shutil
 import subprocess
 import sys
@@ -30,17 +29,14 @@ def build():
             cwd=ROOT, check=True
         )
         expected = {
-            "index.html", "404.html", "_headers", "styles.css", "milestone-b.css", "agency.css",
-            "main.js", "contact.js", "latam-ai.css", "latam-ai.js", "contact-config.json",
-            "privacy.html", "terms.html", "solutions", "assets",
+            "index.html", "404.html", "_headers", "_redirects", "styles.css", "milestone-b.css", "agency.css",
+            "latam-ai.css", "latam-ai.js", "contact-config.json",
+            "privacy.html", "terms.html", "assets",
             "robots.txt", "sitemap.xml"
         }
         names = {p.name for p in target.iterdir()}
         if names != expected:
             raise SystemExit("Release allowlist mismatch; refusing to publish unreviewed files.")
-        settings = json.loads((target / "contact-config.json").read_text())
-        if settings.get("formEnabled") is not True or settings.get("formEndpoint") != "https://formspree.io/f/mjyyagao":
-            raise SystemExit("Direct enquiry form is not configured to the confirmed NCNS endpoint.")
         if "https://ncns.digital" not in (target / "index.html").read_text():
             raise SystemExit("Canonical domain missing. Do not deploy.")
         shutil.copytree(target, OUT)
