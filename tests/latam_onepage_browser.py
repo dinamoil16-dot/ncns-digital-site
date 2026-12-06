@@ -36,18 +36,18 @@ with ReusableServer(("127.0.0.1", 0), handler) as server:
             assert page.locator("#contactForm input[name=name]").count() == 1
             assert page.locator("#submitContact").count() == 1
             assert page.locator("img[src*='ncns-original-logo.webp']").count() >= 1
-            assert page.locator(".hero-image").evaluate("(el) => getComputedStyle(el).backgroundImage") != "none"
+            assert page.locator(".hero-scene img").count() == 1
             assert page.locator("body").evaluate("(el) => el.scrollWidth <= window.innerWidth + 1"), f"horizontal overflow at {width}"
             assert not console_errors, console_errors
             if width <= 800:
-                menu = page.locator(".menu-button")
+                menu = page.locator("#menuToggle")
                 assert menu.is_visible()
                 menu.click()
-                assert page.locator("#menu").evaluate("(el) => el.classList.contains('open')")
+                assert page.locator("#primaryNavigation").evaluate("(el) => el.classList.contains('open')")
                 page.locator("#menu a[href='#soluciones']").click()
-                assert page.locator("#menu").evaluate("(el) => !el.classList.contains('open')")
+                assert page.locator("#primaryNavigation").evaluate("(el) => !el.classList.contains('open')")
             else:
-                assert page.locator("#menu a").count() == 3
+                assert page.locator("#primaryNavigation a").count() == 4
             screenshot = OUT / f"desktop-{width}.png" if width > 800 else OUT / f"responsive-{width}.png"
             page.screenshot(path=str(screenshot), full_page=True)
             report["screenshots"].append(str(screenshot.relative_to(ROOT)))
@@ -60,8 +60,8 @@ with ReusableServer(("127.0.0.1", 0), handler) as server:
         page.locator("#company").fill("Empresa de prueba")
         page.locator("#country").fill("Paraguay")
         page.locator("#website").fill("https://example.com")
-        page.locator("#process").fill("Automatizar consultas repetitivas a través de WhatsApp.")
-        page.locator("#contact").fill("prueba@example.com")
+        page.locator("#processNeed").fill("Automatizar consultas repetitivas a través de WhatsApp.")
+        page.locator("#contactMethod").fill("prueba@example.com")
         accepted = []
         def fake_formspree(route):
             accepted.append(route.request.post_data)
