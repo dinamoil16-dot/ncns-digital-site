@@ -86,14 +86,21 @@
 .latam-list li { padding: 12px 8px; border-bottom: 1px solid var(--line); }
 .latam-list li::marker { color: var(--blue); }
 
-.latam-service { min-height: 248px; height: auto; }
-.latam-service::after { pointer-events: none; }
-.latam-service .service-image { opacity: .65; }
-.latam-service:nth-child(2) .service-image { background-position: 62% 48%; }
-.latam-service:nth-child(3) .service-image { background-position: 83% 65%; }
-.latam-service .service-content { position: relative; inset: auto; padding: 98px 24px 24px; }
+#services .service-grid { margin-inline: 0; }
+.latam-service { min-height: 0; height: auto; }
+.latam-service::after { content: none; }
+.solution-art {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 15vw, 200px);
+  object-fit: contain;
+  background: #04080c;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse 56% 80%, #000 55%, transparent 100%);
+}
+.latam-service .service-content { position: relative; inset: auto; min-height: 0; padding: 12px 24px 24px; }
 .latam-service h3 { margin: 0 0 8px; font-size: clamp(19px, 2vw, 27px); line-height: 1.25; }
-.latam-service p { margin: 0; color: #d5e1ed; font-size: 15px; line-height: 1.55; }
+.latam-service p { max-width: none; margin: 0; color: #d5e1ed; font-size: 15px; line-height: 1.55; }
 
 .latam-steps {
   display: grid;
@@ -153,7 +160,6 @@
   html:not(.js) .site-nav { position: relative; }
   html:not(.js) .site-nav .nav-links { display: flex; position: static; flex-wrap: wrap; padding: 0; gap: 4px 12px; }
   html:not(.js) .hero-inner { padding-top: 24px; }
-  .latam-service { min-height: 0; }
 }
 
 @media (max-width: 520px) {

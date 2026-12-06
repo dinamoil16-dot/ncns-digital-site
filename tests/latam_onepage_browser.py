@@ -76,6 +76,15 @@ def check_layout(browser, base, width, height):
         page.keyboard.press("Enter")
     nav.get_by_text("Soluciones", exact=True).click()
     expect(page.locator("#services")).to_be_focused()
+    artwork = page.locator("#services .solution-art")
+    expect(artwork).to_have_count(3)
+    sources = set()
+    for image in artwork.all():
+        image.scroll_into_view_if_needed()
+        page.wait_for_function("(src) => [...document.images].some(img => img.getAttribute('src') === src && img.complete && img.naturalWidth > 0)", arg=image.get_attribute("src"))
+        sources.add(image.get_attribute("src"))
+        assert image.evaluate("(img) => getComputedStyle(img).objectFit === 'contain'")
+    assert len(sources) == 3
     if width <= 800:
         expect(nav).to_be_hidden()
     page.locator(".brand[href='#home']").click()
