@@ -162,14 +162,14 @@
   const submit = $("submitContact"), form = $("contactForm"), status = $("formStatus");
   const formState={endpoint:"",sending:false,done:false};
   const validEndpoint=/^https:\/\/formspree\.io\/f\/[A-Za-z0-9_-]{5,80}$/;
-  const validEmail=s=>/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(s);
-  const validPhone=s=>/^\\+?[\\d\\s()\\-]{8,25}$/.test(s);
+  const validEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+  const validPhone=s=>/^\+?[\d\s()\-]{8,25}$/.test(s);
   const sendStatus=(message,kind="")=>{status.textContent=message;if(kind)status.dataset.state=kind;else delete status.dataset.state};
   fetch("./contact-config.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Config unavailable");return r.json()}).then(c=>{
     try{
       if(c.whatsappApproved===true&&typeof c.whatsappUrl==="string"){
         const url=new URL(c.whatsappUrl);
-        if(url.protocol==="https:"&&url.hostname==="wa.me"&&/^\/\\d{7,15}\/?$/.test(url.pathname)){
+        if(url.protocol==="https:"&&url.hostname==="wa.me"&&/^\/\d{7,15}\/?$/.test(url.pathname)){
           url.searchParams.set("text","Hola, quiero conocer cómo NCNS Digital podría automatizar un proceso de mi empresa.");
           document.querySelectorAll(".whatsapp-link").forEach(a=>{a.href=url.href;a.hidden=false});
         }
