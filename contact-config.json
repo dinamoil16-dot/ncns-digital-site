@@ -8,8 +8,8 @@
   "whatsappApproved": true,
   "formProvider": "formspree",
   "formEndpoint": "https://formspree.io/f/mjyyagao",
-  "formEnabled": false,
-  "formDeliveryVerified": false,
+  "formEnabled": true,
+  "formDeliveryVerified": true,
   "formReplyVerified": false,
   "founderLinkedInUrl": "https://www.linkedin.com/in/ilya-lobachev-b56372445/",
   "founderLinkedInApproved": true

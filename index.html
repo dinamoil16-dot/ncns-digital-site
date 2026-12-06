@@ -151,7 +151,7 @@
 
         <form class="brief" id="contactForm" method="post" aria-describedby="formSafety formStatus">
           <p id="formSafety" class="fine-print">No envíes contraseñas ni información confidencial a través de este formulario.</p>
-          <p id="formStatus" class="fine-print" role="status">El envío en línea está pendiente de una prueba de recepción. Puedes solicitar un diagnóstico por email o WhatsApp.</p>
+          <p id="formStatus" class="fine-print" role="status">Si el formulario no se habilita al cargar la página, puedes escribirnos por email o WhatsApp.</p>
           <fieldset id="contactFields" aria-label="Datos de la solicitud" disabled>
             <div class="brief-contact-fields">
               <div><label for="name">Nombre</label><input id="name" name="name" autocomplete="name" maxlength="120" required /></div>
@@ -160,7 +160,7 @@
               <div><label for="website">Sitio web — opcional</label><input id="website" name="website" type="url" autocomplete="url" maxlength="300" placeholder="https://" /></div>
             </div>
             <label for="processNeed">¿Qué proceso quieres mejorar?</label>
-            <textarea id="processNeed" name="process" rows="4" maxlength="1600" required></textarea>
+            <textarea id="processNeed" name="message" rows="4" maxlength="1600" required></textarea>
             <label for="contactMethod">WhatsApp o email</label>
             <input id="contactMethod" name="contact" maxlength="180" aria-describedby="contactHint" required />
             <p id="contactHint" class="fine-print">Incluye el código de país si indicas un número de WhatsApp.</p>
