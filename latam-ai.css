@@ -16,7 +16,6 @@
 .latam-service .service-content{display:flex;flex-direction:column}
 .latam-service h3{font-size:clamp(19px,2vw,27px);line-height:1.35}
 .latam-service .service-link{margin-top:auto;text-decoration:none}
-.latam-service .service-image{background-image:linear-gradient(135deg,rgba(2,14,24,.1),rgba(84,166,206,.13)),url('./assets/scenery/obsidian-lake-1280.webp');background-size:cover;background-position:center}
 .latam-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin:30px auto 0;padding:20px;background:rgba(6,22,37,.6);border:1px solid rgba(146,193,220,.2);border-radius:12px;color:#dceaf3}
 .latam-flow span{padding:11px 15px;border:1px solid rgba(155,214,242,.24);border-radius:8px;font-size:13px}
 .latam-flow b{color:#a6d8f0;font-weight:400}
