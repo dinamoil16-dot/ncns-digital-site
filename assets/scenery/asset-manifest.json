@@ -53,5 +53,32 @@
       2172,
       724
     ]
+  },
+  {
+    "path": "assets/scenery/solution-automation.webp",
+    "bytes": 16034,
+    "sha256": "5ae52b0f30d4f554b5fa2190d04054714a7b0a11c70cfd80023d6808a639328f",
+    "dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "path": "assets/scenery/solution-sales.webp",
+    "bytes": 10584,
+    "sha256": "f5313b3f9efa1a637d287d8ef77d3137b44a933b7991b3363b7d6db7e30094b5",
+    "dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "path": "assets/scenery/solution-voice.webp",
+    "bytes": 11822,
+    "sha256": "e5884531372d12bdc9ccf6e7e2a2eac6d8c841586e289a78cdd4dacac04074d0",
+    "dimensions": [
+      720,
+      480
+    ]
   }
 ]
