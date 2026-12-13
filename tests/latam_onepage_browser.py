@@ -14,8 +14,8 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 OUT = Path(os.environ.get("NCNS_QA_OUTPUT", ROOT / "docs/qa/latam-onepage"))
-TITLE = "Agentes de IA y Automatización para Empresas | NCNS Digital"
-DESCRIPTION = "NCNS Digital implementa agentes de IA para WhatsApp, voz, ventas y procesos operativos en empresas de Latinoamérica."
+TITLE = "Automatización de procesos con IA para empresas | NCNS Digital"
+DESCRIPTION = "NCNS Digital automatiza procesos de ventas, atención y operaciones en Sudamérica con agentes de IA, WhatsApp, llamadas y CRM."
 WHATSAPP_MESSAGE = "Hola, quiero conocer cómo NCNS Digital podría automatizar un proceso de mi empresa."
 CONFIG = json.loads((DIST / "contact-config.json").read_text())
 FIELDS = ["name", "company", "country", "website", "message", "contact"]
@@ -48,7 +48,7 @@ def check_layout(browser, base, width, height):
     expect(page.locator('meta[name="description"]')).to_have_attribute("content", DESCRIPTION)
     expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", "https://ncns.digital/")
     expect(page.locator("html")).to_have_attribute("lang", "es")
-    assert page.locator("h1").all_text_contents() == ["Agentes de IA que atienden, llaman y ejecutan trabajo real."]
+    assert page.locator("h1").all_text_contents() == ["Automatizamos procesos de tu empresa con IA."]
     assert page.locator("main section").evaluate_all("(els) => els.map(e => e.id)") == [
         "home", "problems", "services", "process", "control", "contact"
     ]
