@@ -99,7 +99,7 @@ def check_layout(browser, base, width, height):
         assert url.netloc == "wa.me" and url.path == urlsplit(CONFIG["whatsappUrl"]).path
         assert parse_qs(url.query) == {"text": [WHATSAPP_MESSAGE]}
         expect(link).to_be_visible()
-    expect(page.locator(".footer a[href^='mailto:']")).to_have_attribute("href", "mailto:ncns.digital@gmail.com")
+    expect(page.locator(".footer a[href^='mailto:']")).to_have_attribute("href", "mailto:contacto@ncns.digital")
     expect(page.locator(".footer a[href*='instagram.com']")).to_have_attribute("href", CONFIG["instagramUrl"])
     linkedin = page.locator("#founderLinkedIn")
     if CONFIG["founderLinkedInApproved"]:
